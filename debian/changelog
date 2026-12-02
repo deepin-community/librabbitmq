@@ -1,8 +1,13 @@
-librabbitmq (0.15.0-1+deb13u1deepin1) unstable; urgency=medium
+librabbitmq (0.15.0-1+deb13u2) trixie-security; urgency=medium
 
-  * Rebuild with LTO enabled (dpkg vendor feature optimize/lto).
+  * [9bc0956] d/patches/CVE-2026-59986.patch: added from upstream.
+    Fix amqp_decode_bytes size_t integer overflow bypasses bounds check on
+    32-bit (OOB read) (GHSA-jgjf-7fwf-f3c7, CVE-2026-59986)
+  * [58e0219] d/patches/CVE-2026-61547.patch: added from upstream.
+    Fix Heap Buffer Overflow in amqp_send_frame() When Serializing Oversized
+    AMQP_FRAME_BODY (GHSA-hfjv-vcp3-39wh, CVE-2026-61547)
 
- -- tunaichao <tunaichao@uniontech.com>  Mon, 21 Sep 2026 15:33:13 +0800
+ -- Florian Ernst <florian@debian.org>  Sat, 15 Aug 2026 12:27:08 +0200
 
 librabbitmq (0.15.0-1+deb13u1) trixie-security; urgency=medium
 
